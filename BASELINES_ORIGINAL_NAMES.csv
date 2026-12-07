@@ -1,0 +1,20 @@
+nom_original;emplacement_dans_site
+knnvc_srcLibriTTS_32_F_u89_trgVCTK-speaker-p261-female_2 (2).wav;assets/audio/baselines/example_01/knnvc.wav
+fvg_srcLibriTTS_32_F_u89_trgVCTK-speaker-p261-female_2 (1).wav;assets/audio/baselines/example_01/fvg.wav
+ezvc_srcLibriTTS_32_F_u89_trgVCTK-speaker-p261-female_2 (2).wav;assets/audio/baselines/example_01/ezvc.wav
+seedvc_srcLibriTTS_32_F_u89_trgVCTK-speaker-p261-female_2 (2).wav;assets/audio/baselines/example_01/seedvc.wav
+genvc_srcLibriTTS_32_F_u89_trgVCTK-speaker-p261-female_2 (2).wav;assets/audio/baselines/example_01/genvc.wav
+genvc_srcLibriTTS_32_F_u89_trgVCTK-speaker-p254-male_22 (1).wav;assets/audio/baselines/example_02/genvc.wav
+seedvc_srcLibriTTS_32_F_u89_trgVCTK-speaker-p254-male_22.wav;assets/audio/baselines/example_02/seedvc.wav
+fvg_srcLibriTTS_32_F_u89_trgVCTK-speaker-p254-male_22.wav;assets/audio/baselines/example_02/fvg.wav
+ezvc_srcLibriTTS_32_F_u89_trgVCTK-speaker-p254-male_22 (2).wav;assets/audio/baselines/example_02/ezvc.wav
+ezvc_srcLibriTTS_39_F_u24_trgVCTK-speaker-p238-female_7 (1).wav;assets/audio/baselines/example_03/ezvc.wav
+fvg_srcLibriTTS_39_F_u24_trgVCTK-speaker-p238-female_7 (2).wav;assets/audio/baselines/example_03/fvg.wav
+genvc_srcLibriTTS_39_F_u24_trgVCTK-speaker-p238-female_7 (2).wav;assets/audio/baselines/example_03/genvc.wav
+knnvc_srcLibriTTS_39_F_u24_trgVCTK-speaker-p238-female_7 (2).wav;assets/audio/baselines/example_03/knnvc.wav
+seedvc_srcLibriTTS_39_F_u24_trgVCTK-speaker-p238-female_7 (1).wav;assets/audio/baselines/example_03/seedvc.wav
+seedvc_srcLibriTTS_39_F_u24_trgVCTK-speaker-p251-male_22 (1).wav;assets/audio/baselines/example_04/seedvc.wav
+ezvc_srcLibriTTS_39_F_u24_trgVCTK-speaker-p251-male_22 (2).wav;assets/audio/baselines/example_04/ezvc.wav
+fvg_srcLibriTTS_39_F_u24_trgVCTK-speaker-p251-male_22 (1).wav;assets/audio/baselines/example_04/fvg.wav
+knnvc_srcLibriTTS_39_F_u24_trgVCTK-speaker-p251-male_22 (2).wav;assets/audio/baselines/example_04/knnvc.wav
+genvc_srcLibriTTS_39_F_u24_trgVCTK-speaker-p251-male_22 (2).wav;assets/audio/baselines/example_04/genvc.wav

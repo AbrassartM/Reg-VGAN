@@ -1,50 +1,334 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitHub Page — Coming Soon</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #0d1117;
-      color: #f0f6fc;
-      text-align: center;
-    }
-
-    main {
-      padding: 2rem;
-    }
-
-    h1 {
-      margin-bottom: 0.75rem;
-      font-size: clamp(2.5rem, 7vw, 5rem);
-    }
-
-    p {
-      margin: 0;
-      font-size: 1.2rem;
-      color: #8b949e;
-    }
-
-    .dot {
-      color: #58a6ff;
-    }
-  </style>
+  <meta name="description" content="Audio demonstrations for Understanding Hyperspherical Geometry of ECAPA-TDNN Embedding and Its Impact on Zero-Shot Voice Conversion.">
+  <title>Geometry-Aware Speaker Conditioning — SLT 2026</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Coming soon<span class="dot">.</span></h1>
-    <p>The Reg-VGAN demo is in progress.</p>
+  <nav aria-label="Contents">
+    <div class="nav-title">Contents</div>
+    <button class="nav-trigger" aria-expanded="false" aria-controls="nav-links" aria-label="Open contents"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="nav-links">
+      <a href="#abstract">Abstract</a>
+      <a href="#geometry">Speaker-space Geometry</a>
+      <a href="#regularization">Geometry-aware Regularization</a>
+      <a href="#model">Fast-VGAN</a>
+      <a href="#conversion">Zero-shot Voice Conversion</a>
+      <a href="#interpolation">Voice Interpolation</a>
+      <a href="#one-shot">One-shot Voice Interpolation</a>
+      <a href="#references">References</a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <section id="abstract">
+      <h1>Understanding Hyperspherical Geometry of ECAPA-TDNN Embedding and Its Impact on Zero-Shot Voice Conversion</h1>
+      <h3>Mathilde Abrassart, Nicolas Obin, Axel Roebel</h3>
+      <p class="affiliation">STMS Lab, IRCAM, CNRS, Sorbonne Université, Paris, France</p>
+      <p class="conference">IEEE Spoken Language Technology Workshop (SLT), 2026</p>
+      <div class="abstract">
+        <p>Angular-margin speaker encoders are widely used in voice conversion, yet the geometry of their classifier prototypes remains poorly understood. We analyze ECAPA-TDNN classifier prototypes as points on the unit hypersphere and characterize their organization using rotation-invariant angular statistics together with global and local effective dimensionality measures. Our analysis shows that standard training can induce angular concentration and a substantial reduction in effective dimensionality. To address this, we investigate two geometric regularization strategies (hinged Riesz log-energy and effective-dimension maximization) applied to classifier prototypes to encourage more uniform hyperspherical coverage. The resulting prototype sets exhibit higher effective dimensionality and improved isotropy, with configuration-dependent effects on speaker-recognition performance. When the corresponding ECAPA-TDNN models are used as speaker encoders for Fast-VGAN, the regularized systems also exhibit improved robustness in zero-shot voice conversion, particularly for previously unseen speakers.</p>
+        <p class="paper-links">
+          <a href="assets/paper/SLT_2026_abrassart.pdf" target="_blank" rel="noopener">View the paper (PDF)</a>
+          <span class="sep"> · </span>
+          <a href="https://arxiv.org/abs/2609.24688" target="_blank" rel="noopener">arXiv</a>
+          <span class="sep"> · </span>
+          <a href="https://abrassartm.github.io/Fast-VGAN/" target="_blank" rel="noopener">Fast-VGAN demo</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="geometry">
+      <h2>Speaker-space Geometry</h2>
+      <p>ECAPA-TDNN [1], trained with an angular-margin objective [2], represents speaker identity through normalized utterance embeddings. Both embeddings and classifier prototypes lie on the unit hypersphere.</p>
+      <div class="figure-grid">
+        <figure>
+          <img src="assets/figures/hyperspherical_representation.png" alt="Illustrative unit sphere with three clusters of utterance embeddings and their classifier prototypes.">
+          <figcaption>Hyperspherical representation: small dots correspond to utterance embeddings, large dots to classifier prototypes.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/figures/initial_vs_unregularized.png" alt="Shared PCA projection of classifier prototypes at initialization and after training without regularization.">
+          <figcaption>Initialization and standard training: angular concentration and reduced hyperspherical coverage.</figcaption>
+        </figure>
+      </div>
+      <p>Although a discriminative speaker encoder may achieve good speaker recognition, the resulting space can contain poorly represented regions. This may limit generalization when embeddings are used to condition a voice generation model.</p>
+      <figure class="medium-figure">
+        <img src="assets/figures/zero_shot_generalization.png" alt="Illustration of the encoder mapping an unseen target speaker into a sparsely represented region.">
+        <figcaption>Illustration of the representation of an unseen speaker in a non-uniform embedding space.</figcaption>
+      </figure>
+    </section>
+
+    <section id="regularization">
+      <h2>Geometry-aware Regularization</h2>
+      <p>We introduce two complementary regularizers acting directly on ECAPA-TDNN classifier prototypes, encouraging both local angular separation and global effective dimensionality.</p>
+      <div class="figure-grid equations">
+        <figure>
+          <h3>Local angular separation</h3>
+          <p>Hinged Riesz log-energy [3] penalizes prototype pairs whose cosine similarity exceeds a threshold.</p>
+          <img src="assets/figures/riesz_log_energy.png" alt="Hinged Riesz log-energy loss L_R.">
+        </figure>
+        <figure>
+          <h3>Global effective dimensionality</h3>
+          <p>Participation ratio regularization [4] encourages prototypes to occupy more dimensions.</p>
+          <img src="assets/figures/participation_ratio.png" alt="Participation ratio loss L_PR equals negative log of the ratio of effective dimensionality to nominal dimensionality, plus epsilon.">
+        </figure>
+      </div>
+      <figure class="equation-combined">
+        <img src="assets/figures/combined_regularization.png" alt="Regularization loss is the weighted sum of L_PR and L_R.">
+        <figcaption>Combined geometric regularization.</figcaption>
+      </figure>
+      <figure class="wide-figure">
+        <img src="assets/figures/final_unregularized_vs_regularized.png" alt="Shared PCA projection comparing final classifier prototypes with and without regularization.">
+        <figcaption>Final prototype distribution without and with geometry-aware regularization.</figcaption>
+      </figure>
+      <p>For standalone ECAPA-TDNN (S = 20), regularization increases the effective dimensionality from 165.6 to 182.8 and the 2nd percentile nearest-neighbor angle from 66.70° to 80.54°.</p>
+    </section>
+
+    <section id="model">
+      <h2>Fast-VGAN</h2>
+      <p>Fast-VGAN [5] is a lightweight voice conversion model that generates mel spectrograms from temporally aligned F0, intensity and phoneme representations. In the zero-shot setting, the target speaker embedding is extracted by ECAPA-TDNN instead of a learned speaker lookup. A universal neural vocoder [6] converts the generated spectrogram into a waveform.</p>
+      <figure class="wide-figure">
+        <img src="assets/figures/fastvgan_ecapa.png" alt="Fast-VGAN inference: explicit source speech parameters and an ECAPA-TDNN target speaker embedding condition the generator and vocoder.">
+        <figcaption>Zero-shot inference with Fast-VGAN and ECAPA-TDNN.</figcaption>
+      </figure>
+      <p>Fast-VGAN and ECAPA-TDNN are jointly trained on the LibriTTS-R train-clean subset [7] (~250 hours, 1,100 speakers). Both systems use 9M parameters. <strong>NoReg</strong> denotes standard training; <strong>Reg</strong> adds the two geometry-aware regularizers to the ECAPA-TDNN classifier prototypes during training.</p>
+    </section>
+
+    <section id="conversion">
+      <h2>Zero-shot Voice Conversion</h2>
+      <p>Zero-shot conversion is evaluated on VCTK speakers [8]. The listening examples below compare the unregularized Fast-VGAN (S = 1) and the regularized Fast-VGAN using the same source utterance and target reference for each pair. The objective results below report the S30 comparison from the article.</p>
+      
+      <h3>Fast-VGAN: NoReg vs. Reg</h3>
+      <div id="zero-shot-audio" class="table-scroll">
+        <table class="audio-demo-table baseline-table">
+          <thead><tr><th scope="col">Source → Target</th><th scope="col">Target reference</th><th scope="col">Fast-VGAN NoReg</th><th scope="col">Fast-VGAN Reg</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">LibriTTS 32 (F), u89 → VCTK p261 (F), ref 2</th>
+              <td><audio controls preload="none" src="assets/audio/zero_shot/example_01/target.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p261 (F), ref 2 — Target reference" title="assets/audio/zero_shot/example_01/target.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/zero_shot/example_01/fvg_noreg.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p261 (F), ref 2 — Fast-VGAN NoReg (S1)" title="assets/audio/zero_shot/example_01/fvg_noreg.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/zero_shot/example_01/fvg_reg.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p261 (F), ref 2 — Fast-VGAN Reg" title="assets/audio/zero_shot/example_01/fvg_reg.wav"></audio></td>
+            </tr>
+            <tr><th scope="row">LibriTTS 32 (F), u89 → VCTK p254 (M), ref 22</th>
+              <td><audio controls preload="none" src="assets/audio/zero_shot/example_02/target.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p254 (M), ref 22 — Target reference" title="assets/audio/zero_shot/example_02/target.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/zero_shot/example_02/fvg_noreg.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p254 (M), ref 22 — Fast-VGAN NoReg (S1)" title="assets/audio/zero_shot/example_02/fvg_noreg.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/zero_shot/example_02/fvg_reg.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p254 (M), ref 22 — Fast-VGAN Reg" title="assets/audio/zero_shot/example_02/fvg_reg.wav"></audio></td>
+            </tr>
+            <tr><th scope="row">LibriTTS 39 (F), u24 → VCTK p238 (F), ref 7</th>
+              <td><audio controls preload="none" src="assets/audio/zero_shot/example_03/target.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p238 (F), ref 7 — Target reference" title="assets/audio/zero_shot/example_03/target.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/zero_shot/example_03/fvg_noreg.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p238 (F), ref 7 — Fast-VGAN NoReg (S1)" title="assets/audio/zero_shot/example_03/fvg_noreg.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/zero_shot/example_03/fvg_reg.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p238 (F), ref 7 — Fast-VGAN Reg" title="assets/audio/zero_shot/example_03/fvg_reg.wav"></audio></td>
+            </tr>
+            <tr><th scope="row">LibriTTS 39 (F), u24 → VCTK p251 (M), ref 22</th>
+              <td><audio controls preload="none" src="assets/audio/zero_shot/example_04/target.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p251 (M), ref 22 — Target reference" title="assets/audio/zero_shot/example_04/target.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/zero_shot/example_04/fvg_noreg.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p251 (M), ref 22 — Fast-VGAN NoReg (S1)" title="assets/audio/zero_shot/example_04/fvg_noreg.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/zero_shot/example_04/fvg_reg.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p251 (M), ref 22 — Fast-VGAN Reg" title="assets/audio/zero_shot/example_04/fvg_reg.wav"></audio></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="baseline-audio-section">
+        <h3>Comparison with other zero-shot systems</h3>
+        <p>For each row, all systems use the same source utterance and target-speaker reference: EZ-VC [9], Seed-VC [10], GenVC [11], kNN-VC [12] and Fast-VGAN.</p>
+        <div id="baseline-audio" class="table-scroll">
+        <table class="audio-demo-table baseline-table">
+          <thead><tr><th scope="col">Source → Target</th><th scope="col">Target reference</th><th scope="col">EZ-VC</th><th scope="col">Seed-VC</th><th scope="col">GenVC</th><th scope="col">kNN-VC</th><th scope="col">Fast-VGAN</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">LibriTTS 32 (F), u89 → VCTK p261 (F), ref 2</th>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_01/target.wav" aria-label="Target reference — VCTK p261-female_2" title="assets/audio/baselines/example_01/target.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_01/ezvc.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p261 (F), ref 2 — EZ-VC" title="assets/audio/baselines/example_01/ezvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_01/seedvc.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p261 (F), ref 2 — Seed-VC" title="assets/audio/baselines/example_01/seedvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_01/genvc.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p261 (F), ref 2 — GenVC" title="assets/audio/baselines/example_01/genvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_01/knnvc.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p261 (F), ref 2 — kNN-VC" title="assets/audio/baselines/example_01/knnvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_01/fvg.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p261 (F), ref 2 — Fast-VGAN" title="assets/audio/baselines/example_01/fvg.wav"></audio></td>
+            </tr>
+            <tr><th scope="row">LibriTTS 32 (F), u89 → VCTK p254 (M), ref 22</th>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_02/target.wav" aria-label="Target reference — VCTK p254-male_22" title="assets/audio/baselines/example_02/target.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_02/ezvc.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p254 (M), ref 22 — EZ-VC" title="assets/audio/baselines/example_02/ezvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_02/seedvc.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p254 (M), ref 22 — Seed-VC" title="assets/audio/baselines/example_02/seedvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_02/genvc.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p254 (M), ref 22 — GenVC" title="assets/audio/baselines/example_02/genvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_02/knnvc.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p254 (M), ref 22 — kNN-VC" title="assets/audio/baselines/example_02/knnvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_02/fvg.wav" aria-label="LibriTTS 32 (F), u89 → VCTK p254 (M), ref 22 — Fast-VGAN" title="assets/audio/baselines/example_02/fvg.wav"></audio></td>
+            </tr>
+            <tr><th scope="row">LibriTTS 39 (F), u24 → VCTK p238 (F), ref 7</th>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_03/target.wav" aria-label="Target reference — VCTK p238-female_7" title="assets/audio/baselines/example_03/target.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_03/ezvc.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p238 (F), ref 7 — EZ-VC" title="assets/audio/baselines/example_03/ezvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_03/seedvc.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p238 (F), ref 7 — Seed-VC" title="assets/audio/baselines/example_03/seedvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_03/genvc.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p238 (F), ref 7 — GenVC" title="assets/audio/baselines/example_03/genvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_03/knnvc.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p238 (F), ref 7 — kNN-VC" title="assets/audio/baselines/example_03/knnvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_03/fvg.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p238 (F), ref 7 — Fast-VGAN" title="assets/audio/baselines/example_03/fvg.wav"></audio></td>
+            </tr>
+            <tr><th scope="row">LibriTTS 39 (F), u24 → VCTK p251 (M), ref 22</th>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_04/target.wav" aria-label="Target reference — VCTK p251-male_22" title="assets/audio/baselines/example_04/target.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_04/ezvc.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p251 (M), ref 22 — EZ-VC" title="assets/audio/baselines/example_04/ezvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_04/seedvc.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p251 (M), ref 22 — Seed-VC" title="assets/audio/baselines/example_04/seedvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_04/genvc.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p251 (M), ref 22 — GenVC" title="assets/audio/baselines/example_04/genvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_04/knnvc.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p251 (M), ref 22 — kNN-VC" title="assets/audio/baselines/example_04/knnvc.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/baselines/example_04/fvg.wav" aria-label="LibriTTS 39 (F), u24 → VCTK p251 (M), ref 22 — Fast-VGAN" title="assets/audio/baselines/example_04/fvg.wav"></audio></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+      <h3>Objective evaluation</h3>
+      <p class="caption-text">Results from the article (95% bootstrap confidence intervals). Lower WER and higher speaker similarity and UTMOSv2 are preferable.</p>
+      <div class="table-scroll metrics-scroll">
+        <table class="metrics">
+          <thead><tr><th scope="col">Model (parameters)</th><th scope="col">WER (%) ↓</th><th scope="col">Similarity ↑</th><th scope="col">UTMOSv2 ↑</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ground truth</th><td>2.33 ± 2.43</td><td>0.77 ± 0.03</td><td>—</td></tr>
+            <tr><th scope="row">Fast-VGAN S30 (9M)</th><td>6.54 ± 3.26</td><td>0.65 ± 0.03</td><td>2.47 ± 0.17</td></tr>
+            <tr class="highlight"><th scope="row">Fast-VGAN S30 Reg (9M)</th><td>5.97 ± 3.96</td><td>0.69 ± 0.02</td><td>2.70 ± 0.19</td></tr>
+            <tr><th scope="row">EZ-VC (910M)</th><td>16.93 ± 4.32</td><td>0.75 ± 0.03</td><td>3.28 ± 0.11</td></tr>
+            <tr><th scope="row">Seed-VC (440M)</th><td>4.84 ± 1.87</td><td>0.69 ± 0.03</td><td>3.06 ± 0.11</td></tr>
+            <tr><th scope="row">GenVC (620M)</th><td>10.17 ± 3.50</td><td>0.66 ± 0.03</td><td>2.38 ± 0.12</td></tr>
+            <tr><th scope="row">kNN-VC (330M)</th><td>16.71 ± 3.88</td><td>0.73 ± 0.03</td><td>2.58 ± 0.11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="result">Geometry-aware regularization improves all three objective metrics without increasing the model size.</p>
+    </section>
+
+    <section id="interpolation">
+      <h2>Voice Interpolation</h2>
+      <p>We interpolate between two normalized ECAPA-TDNN speaker embeddings using spherical linear interpolation (SLERP) [13]. Each intermediate embedding conditions Fast-VGAN, while the same source speech parameters are used along the entire trajectory. This produces intermediate speaker identities as the coefficient <em>t</em> varies from 0 (speaker A) to 1 (speaker B).</p>
+      <figure class="medium-figure">
+        <img src="assets/figures/speaker_interpolation.png" alt="Illustrative spherical SLERP path from speaker A to speaker B, with intermediate points.">
+        <figcaption>Illustrative interpolation path on the hypersphere.</figcaption>
+      </figure>
+      <p>The following examples illustrate two cross-gender interpolation trajectories, sampled at eleven evenly spaced coefficients.</p>
+      <div id="interpolation-audio">
+        <article class="interpolation-example">
+          <h3>Female → Male</h3>
+          <p>Speaker A: LibriTTS 32 (F) · Speaker B: LibriTTS 412 (M)</p>
+          <div class="reference-audios">
+            <div><strong>t = 0.00 (A)</strong><audio controls preload="none" src="assets/audio/interpolation/example_01/t0p00.wav" aria-label="Female → Male, t = 0.00 (A)" title="assets/audio/interpolation/example_01/t0p00.wav"></audio></div>
+            <div><strong>t = 0.10</strong><audio controls preload="none" src="assets/audio/interpolation/example_01/t0p10.wav" aria-label="Female → Male, t = 0.10" title="assets/audio/interpolation/example_01/t0p10.wav"></audio></div>
+            <div><strong>t = 0.20</strong><audio controls preload="none" src="assets/audio/interpolation/example_01/t0p20.wav" aria-label="Female → Male, t = 0.20" title="assets/audio/interpolation/example_01/t0p20.wav"></audio></div>
+            <div><strong>t = 0.30</strong><audio controls preload="none" src="assets/audio/interpolation/example_01/t0p30.wav" aria-label="Female → Male, t = 0.30" title="assets/audio/interpolation/example_01/t0p30.wav"></audio></div>
+            <div><strong>t = 0.40</strong><audio controls preload="none" src="assets/audio/interpolation/example_01/t0p40.wav" aria-label="Female → Male, t = 0.40" title="assets/audio/interpolation/example_01/t0p40.wav"></audio></div>
+            <div><strong>t = 0.50</strong><audio controls preload="none" src="assets/audio/interpolation/example_01/t0p50.wav" aria-label="Female → Male, t = 0.50" title="assets/audio/interpolation/example_01/t0p50.wav"></audio></div>
+            <div><strong>t = 0.60</strong><audio controls preload="none" src="assets/audio/interpolation/example_01/t0p60.wav" aria-label="Female → Male, t = 0.60" title="assets/audio/interpolation/example_01/t0p60.wav"></audio></div>
+            <div><strong>t = 0.70</strong><audio controls preload="none" src="assets/audio/interpolation/example_01/t0p70.wav" aria-label="Female → Male, t = 0.70" title="assets/audio/interpolation/example_01/t0p70.wav"></audio></div>
+            <div><strong>t = 0.80</strong><audio controls preload="none" src="assets/audio/interpolation/example_01/t0p80.wav" aria-label="Female → Male, t = 0.80" title="assets/audio/interpolation/example_01/t0p80.wav"></audio></div>
+            <div><strong>t = 0.90</strong><audio controls preload="none" src="assets/audio/interpolation/example_01/t0p90.wav" aria-label="Female → Male, t = 0.90" title="assets/audio/interpolation/example_01/t0p90.wav"></audio></div>
+            <div><strong>t = 1.00 (B)</strong><audio controls preload="none" src="assets/audio/interpolation/example_01/t1p00.wav" aria-label="Female → Male, t = 1.00 (B)" title="assets/audio/interpolation/example_01/t1p00.wav"></audio></div>
+          </div>
+        </article>
+
+        <article class="interpolation-example">
+          <h3>Male → Female</h3>
+          <p>Speaker A: LibriTTS 332 (M) · Speaker B: LibriTTS 125 (F)</p>
+          <div class="reference-audios">
+            <div><strong>t = 0.00 (A)</strong><audio controls preload="none" src="assets/audio/interpolation/example_02/t0p00.wav" aria-label="Male → Female, t = 0.00 (A)" title="assets/audio/interpolation/example_02/t0p00.wav"></audio></div>
+            <div><strong>t = 0.10</strong><audio controls preload="none" src="assets/audio/interpolation/example_02/t0p10.wav" aria-label="Male → Female, t = 0.10" title="assets/audio/interpolation/example_02/t0p10.wav"></audio></div>
+            <div><strong>t = 0.20</strong><audio controls preload="none" src="assets/audio/interpolation/example_02/t0p20.wav" aria-label="Male → Female, t = 0.20" title="assets/audio/interpolation/example_02/t0p20.wav"></audio></div>
+            <div><strong>t = 0.30</strong><audio controls preload="none" src="assets/audio/interpolation/example_02/t0p30.wav" aria-label="Male → Female, t = 0.30" title="assets/audio/interpolation/example_02/t0p30.wav"></audio></div>
+            <div><strong>t = 0.40</strong><audio controls preload="none" src="assets/audio/interpolation/example_02/t0p40.wav" aria-label="Male → Female, t = 0.40" title="assets/audio/interpolation/example_02/t0p40.wav"></audio></div>
+            <div><strong>t = 0.50</strong><audio controls preload="none" src="assets/audio/interpolation/example_02/t0p50.wav" aria-label="Male → Female, t = 0.50" title="assets/audio/interpolation/example_02/t0p50.wav"></audio></div>
+            <div><strong>t = 0.60</strong><audio controls preload="none" src="assets/audio/interpolation/example_02/t0p60.wav" aria-label="Male → Female, t = 0.60" title="assets/audio/interpolation/example_02/t0p60.wav"></audio></div>
+            <div><strong>t = 0.70</strong><audio controls preload="none" src="assets/audio/interpolation/example_02/t0p70.wav" aria-label="Male → Female, t = 0.70" title="assets/audio/interpolation/example_02/t0p70.wav"></audio></div>
+            <div><strong>t = 0.80</strong><audio controls preload="none" src="assets/audio/interpolation/example_02/t0p80.wav" aria-label="Male → Female, t = 0.80" title="assets/audio/interpolation/example_02/t0p80.wav"></audio></div>
+            <div><strong>t = 0.90</strong><audio controls preload="none" src="assets/audio/interpolation/example_02/t0p90.wav" aria-label="Male → Female, t = 0.90" title="assets/audio/interpolation/example_02/t0p90.wav"></audio></div>
+            <div><strong>t = 1.00 (B)</strong><audio controls preload="none" src="assets/audio/interpolation/example_02/t1p00.wav" aria-label="Male → Female, t = 1.00 (B)" title="assets/audio/interpolation/example_02/t1p00.wav"></audio></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="one-shot">
+      <h2>One-shot Voice Interpolation</h2>
+      <p>For each endpoint speaker, the speaker embedding is extracted from a <strong>single short reference utterance (approximately one second)</strong>. We then interpolate between the two embeddings using SLERP and the regularized Fast-VGAN model, keeping the source speech fixed.</p>
+      <div id="one-shot-audio">
+        <article class="interpolation-example">
+          <h3>Example 1</h3>
+          <div class="reference-audios">
+            <div><strong>Speaker A — LibriTTS_3187_M (1.16 s)</strong><audio controls preload="none" src="assets/audio/one_shot/example_01/speaker_a.wav" aria-label="Speaker A — LibriTTS_3187_M (1.16 s)" title="assets/audio/one_shot/example_01/speaker_a.wav"></audio></div>
+            <div><strong>Speaker B — LibriTTS_5688_F (1.04 s)</strong><audio controls preload="none" src="assets/audio/one_shot/example_01/speaker_b.wav" aria-label="Speaker B — LibriTTS_5688_F (1.04 s)" title="assets/audio/one_shot/example_01/speaker_b.wav"></audio></div>
+            <div><strong>Full interpolation sequence</strong><audio controls preload="none" src="assets/audio/one_shot/example_01/reg/PLAY_THIS_SEQUENCE.wav" aria-label="Example 1 — full interpolation sequence" title="assets/audio/one_shot/example_01/reg/PLAY_THIS_SEQUENCE.wav"></audio></div>
+          </div>
+          <div class="table-scroll">
+            <table class="audio-demo-table interpolation-table">
+              <thead><tr><th scope="col">Model</th><th scope="col">t = 0.00 (A)</th><th scope="col">t = 0.25</th><th scope="col">t = 0.50</th><th scope="col">t = 0.75</th><th scope="col">t = 1.00 (B)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Fast-VGAN Reg</th>
+              <td><audio controls preload="none" src="assets/audio/one_shot/example_01/reg/t0p00.wav" aria-label="Example 1 — Fast-VGAN Reg, t=0.00" title="assets/audio/one_shot/example_01/reg/t0p00.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/one_shot/example_01/reg/t0p25.wav" aria-label="Example 1 — Fast-VGAN Reg, t=0.25" title="assets/audio/one_shot/example_01/reg/t0p25.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/one_shot/example_01/reg/t0p50.wav" aria-label="Example 1 — Fast-VGAN Reg, t=0.50" title="assets/audio/one_shot/example_01/reg/t0p50.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/one_shot/example_01/reg/t0p75.wav" aria-label="Example 1 — Fast-VGAN Reg, t=0.75" title="assets/audio/one_shot/example_01/reg/t0p75.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/one_shot/example_01/reg/t1p00.wav" aria-label="Example 1 — Fast-VGAN Reg, t=1.00" title="assets/audio/one_shot/example_01/reg/t1p00.wav"></audio></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="interpolation-example">
+          <h3>Example 2</h3>
+          <div class="reference-audios">
+            <div><strong>Speaker A — LibriTTS_1536_M (1.12 s)</strong><audio controls preload="none" src="assets/audio/one_shot/example_02/speaker_a.wav" aria-label="Speaker A — LibriTTS_1536_M (1.12 s)" title="assets/audio/one_shot/example_02/speaker_a.wav"></audio></div>
+            <div><strong>Speaker B — LibriTTS_2764_F (1.12 s)</strong><audio controls preload="none" src="assets/audio/one_shot/example_02/speaker_b.wav" aria-label="Speaker B — LibriTTS_2764_F (1.12 s)" title="assets/audio/one_shot/example_02/speaker_b.wav"></audio></div>
+            <div><strong>Full interpolation sequence</strong><audio controls preload="none" src="assets/audio/one_shot/example_02/reg/PLAY_THIS_SEQUENCE.wav" aria-label="Example 2 — full interpolation sequence" title="assets/audio/one_shot/example_02/reg/PLAY_THIS_SEQUENCE.wav"></audio></div>
+          </div>
+          <div class="table-scroll">
+            <table class="audio-demo-table interpolation-table">
+              <thead><tr><th scope="col">Model</th><th scope="col">t = 0.00 (A)</th><th scope="col">t = 0.25</th><th scope="col">t = 0.50</th><th scope="col">t = 0.75</th><th scope="col">t = 1.00 (B)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Fast-VGAN Reg</th>
+              <td><audio controls preload="none" src="assets/audio/one_shot/example_02/reg/t0p00.wav" aria-label="Example 2 — Fast-VGAN Reg, t=0.00" title="assets/audio/one_shot/example_02/reg/t0p00.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/one_shot/example_02/reg/t0p25.wav" aria-label="Example 2 — Fast-VGAN Reg, t=0.25" title="assets/audio/one_shot/example_02/reg/t0p25.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/one_shot/example_02/reg/t0p50.wav" aria-label="Example 2 — Fast-VGAN Reg, t=0.50" title="assets/audio/one_shot/example_02/reg/t0p50.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/one_shot/example_02/reg/t0p75.wav" aria-label="Example 2 — Fast-VGAN Reg, t=0.75" title="assets/audio/one_shot/example_02/reg/t0p75.wav"></audio></td>
+              <td><audio controls preload="none" src="assets/audio/one_shot/example_02/reg/t1p00.wav" aria-label="Example 2 — Fast-VGAN Reg, t=1.00" title="assets/audio/one_shot/example_02/reg/t1p00.wav"></audio></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+      <p class="result">These examples illustrate smooth changes in speaker identity using the regularized speaker space, even with approximately one second of enrollment speech per speaker.</p>
+    </section>
+    
+    <section id="references">
+      <h2>References</h2>
+      <div class="references">
+        <p>[1] B. Desplanques et al., “ECAPA-TDNN: Emphasized Channel Attention, Propagation and Aggregation in TDNN Based Speaker Verification,” Interspeech, 2020.</p>
+        <p>[2] J. Deng et al., “ArcFace: Additive Angular Margin Loss for Deep Face Recognition,” CVPR, 2019.</p>
+        <p>[3] W. Liu et al., “Learning towards Minimum Hyperspherical Energy,” NeurIPS, 2018; D. P. Hardin and E. B. Saff, “Discretizing Manifolds via Minimum Energy Points,” 2004.</p>
+        <p>[4] S. Recanatesi et al., “A Scale-Dependent Measure of System Dimensionality,” Patterns, 2022.</p>
+        <p>[5] M. Abrassart, N. Obin and A. Roebel, “Fast-VGAN: Lightweight Voice Conversion with Explicit Control of F0 and Duration Parameters,” SSW, 2025.</p>
+        <p>[6] A. Roebel and F. Bous, “Neural Vocoding for Singing and Speaking Voices with the Multi-Band Excited WaveNet,” Information, 2022.</p>
+        <p>[7] Y. Koizumi et al., “LibriTTS-R: A Restored Multi-Speaker Text-to-Speech Corpus,” 2023.</p>
+        <p>[8] C. Veaux et al., “CSTR VCTK Corpus: English Multi-Speaker Corpus for CSTR Voice Cloning Toolkit,” 2017.</p>
+        <p>[9] A. Joglekar et al., “EZ-VC: Easy Zero-Shot Any-to-Any Voice Conversion,” Findings of EMNLP, 2025.</p>
+        <p>[10] S. Liu, “Zero-Shot Voice Conversion with Diffusion Transformers,” 2024.</p>
+        <p>[11] Z. Cai et al., “GenVC: Self-Supervised Zero-Shot Voice Conversion,” 2025.</p>
+        <p>[12] M. Baas et al., “Voice Conversion with Just Nearest Neighbors,” Interspeech, 2023.</p>
+        <p>[13] K. Shoemake, “Animating Rotation with Quaternion Curves,” SIGGRAPH, 1985.</p>
+      </div>
+      <p class="affiliation">This work was partly performed using HPC resources from GENCI-IDRIS (Grant 2025-AD011011177R5) and partly funded by the ANR project BRUEL (ANR-22-CE39-0009).</p>
+    </section>
   </main>
+  <script>
+    // Mobile menu and pause other players: audio paths are all in the HTML above.
+    const nav = document.querySelector("nav");
+    const trigger = document.querySelector(".nav-trigger");
+    function closeMenu() {
+      nav.classList.remove("is-open");
+      trigger.setAttribute("aria-expanded", "false");
+    }
+    trigger.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      trigger.setAttribute("aria-expanded", String(open));
+    });
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+    document.addEventListener("play", e => {
+      if (e.target.tagName !== "AUDIO") return;
+      document.querySelectorAll("audio").forEach(a => { if (a !== e.target) a.pause(); });
+    }, true);
+  </script>
 </body>
 </html>

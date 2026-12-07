@@ -1,0 +1,85 @@
+﻿section;example;path;meaning;status
+zero_shot;example_01;assets/audio/zero_shot/example_01/source.wav;Original source utterance (linguistic content and prosody);required
+zero_shot;example_01;assets/audio/zero_shot/example_01/target.wav;Reference utterance of the target voice;required
+zero_shot;example_01;assets/audio/zero_shot/example_01/fvg_noreg.wav;Fast-VGAN S30 without regularization;required
+zero_shot;example_01;assets/audio/zero_shot/example_01/fvg_reg.wav;Fast-VGAN S30 with regularization;required
+zero_shot;example_01;assets/audio/zero_shot/example_01/ezvc.wav;EZ-VC conversion for same source + target;optional baseline
+zero_shot;example_01;assets/audio/zero_shot/example_01/seedvc.wav;Seed-VC conversion for same source + target;optional baseline
+zero_shot;example_01;assets/audio/zero_shot/example_01/genvc.wav;GenVC conversion for same source + target;optional baseline
+zero_shot;example_01;assets/audio/zero_shot/example_01/knnvc.wav;kNN-VC conversion for same source + target;optional baseline
+zero_shot;example_02;assets/audio/zero_shot/example_02/source.wav;Original source utterance (linguistic content and prosody);required
+zero_shot;example_02;assets/audio/zero_shot/example_02/target.wav;Reference utterance of the target voice;required
+zero_shot;example_02;assets/audio/zero_shot/example_02/fvg_noreg.wav;Fast-VGAN S30 without regularization;required
+zero_shot;example_02;assets/audio/zero_shot/example_02/fvg_reg.wav;Fast-VGAN S30 with regularization;required
+zero_shot;example_02;assets/audio/zero_shot/example_02/ezvc.wav;EZ-VC conversion for same source + target;optional baseline
+zero_shot;example_02;assets/audio/zero_shot/example_02/seedvc.wav;Seed-VC conversion for same source + target;optional baseline
+zero_shot;example_02;assets/audio/zero_shot/example_02/genvc.wav;GenVC conversion for same source + target;optional baseline
+zero_shot;example_02;assets/audio/zero_shot/example_02/knnvc.wav;kNN-VC conversion for same source + target;optional baseline
+zero_shot;example_03;assets/audio/zero_shot/example_03/source.wav;Original source utterance (linguistic content and prosody);required
+zero_shot;example_03;assets/audio/zero_shot/example_03/target.wav;Reference utterance of the target voice;required
+zero_shot;example_03;assets/audio/zero_shot/example_03/fvg_noreg.wav;Fast-VGAN S30 without regularization;required
+zero_shot;example_03;assets/audio/zero_shot/example_03/fvg_reg.wav;Fast-VGAN S30 with regularization;required
+zero_shot;example_03;assets/audio/zero_shot/example_03/ezvc.wav;EZ-VC conversion for same source + target;optional baseline
+zero_shot;example_03;assets/audio/zero_shot/example_03/seedvc.wav;Seed-VC conversion for same source + target;optional baseline
+zero_shot;example_03;assets/audio/zero_shot/example_03/genvc.wav;GenVC conversion for same source + target;optional baseline
+zero_shot;example_03;assets/audio/zero_shot/example_03/knnvc.wav;kNN-VC conversion for same source + target;optional baseline
+zero_shot;example_04;assets/audio/zero_shot/example_04/source.wav;Original source utterance (linguistic content and prosody);required
+zero_shot;example_04;assets/audio/zero_shot/example_04/target.wav;Reference utterance of the target voice;required
+zero_shot;example_04;assets/audio/zero_shot/example_04/fvg_noreg.wav;Fast-VGAN S30 without regularization;required
+zero_shot;example_04;assets/audio/zero_shot/example_04/fvg_reg.wav;Fast-VGAN S30 with regularization;required
+zero_shot;example_04;assets/audio/zero_shot/example_04/ezvc.wav;EZ-VC conversion for same source + target;optional baseline
+zero_shot;example_04;assets/audio/zero_shot/example_04/seedvc.wav;Seed-VC conversion for same source + target;optional baseline
+zero_shot;example_04;assets/audio/zero_shot/example_04/genvc.wav;GenVC conversion for same source + target;optional baseline
+zero_shot;example_04;assets/audio/zero_shot/example_04/knnvc.wav;kNN-VC conversion for same source + target;optional baseline
+interpolation;example_01;assets/audio/interpolation/example_01/source.wav;Same source utterance used at all interpolation steps;required
+interpolation;example_01;assets/audio/interpolation/example_01/speaker_a.wav;Reference of speaker A (t=0) — listening example;required
+interpolation;example_01;assets/audio/interpolation/example_01/speaker_b.wav;Reference of speaker B (t=1) — listening example;required
+interpolation;example_01;assets/audio/interpolation/example_01/noreg/t0p00.wav;noreg: synthesized utterance at t=0.00 (100% A / 0% B);required
+interpolation;example_01;assets/audio/interpolation/example_01/noreg/t0p20.wav;noreg: synthesized utterance at t=0.20 (80% A / 20% B);required
+interpolation;example_01;assets/audio/interpolation/example_01/noreg/t0p50.wav;noreg: synthesized utterance at t=0.50 (50% A / 50% B);required
+interpolation;example_01;assets/audio/interpolation/example_01/noreg/t0p80.wav;noreg: synthesized utterance at t=0.80 (20% A / 80% B);required
+interpolation;example_01;assets/audio/interpolation/example_01/noreg/t1p00.wav;noreg: synthesized utterance at t=1.00 (0% A / 100% B);required
+interpolation;example_01;assets/audio/interpolation/example_01/reg/t0p00.wav;reg: synthesized utterance at t=0.00 (100% A / 0% B);required
+interpolation;example_01;assets/audio/interpolation/example_01/reg/t0p20.wav;reg: synthesized utterance at t=0.20 (80% A / 20% B);required
+interpolation;example_01;assets/audio/interpolation/example_01/reg/t0p50.wav;reg: synthesized utterance at t=0.50 (50% A / 50% B);required
+interpolation;example_01;assets/audio/interpolation/example_01/reg/t0p80.wav;reg: synthesized utterance at t=0.80 (20% A / 80% B);required
+interpolation;example_01;assets/audio/interpolation/example_01/reg/t1p00.wav;reg: synthesized utterance at t=1.00 (0% A / 100% B);required
+interpolation;example_02;assets/audio/interpolation/example_02/source.wav;Same source utterance used at all interpolation steps;required
+interpolation;example_02;assets/audio/interpolation/example_02/speaker_a.wav;Reference of speaker A (t=0) — listening example;required
+interpolation;example_02;assets/audio/interpolation/example_02/speaker_b.wav;Reference of speaker B (t=1) — listening example;required
+interpolation;example_02;assets/audio/interpolation/example_02/noreg/t0p00.wav;noreg: synthesized utterance at t=0.00 (100% A / 0% B);required
+interpolation;example_02;assets/audio/interpolation/example_02/noreg/t0p20.wav;noreg: synthesized utterance at t=0.20 (80% A / 20% B);required
+interpolation;example_02;assets/audio/interpolation/example_02/noreg/t0p50.wav;noreg: synthesized utterance at t=0.50 (50% A / 50% B);required
+interpolation;example_02;assets/audio/interpolation/example_02/noreg/t0p80.wav;noreg: synthesized utterance at t=0.80 (20% A / 80% B);required
+interpolation;example_02;assets/audio/interpolation/example_02/noreg/t1p00.wav;noreg: synthesized utterance at t=1.00 (0% A / 100% B);required
+interpolation;example_02;assets/audio/interpolation/example_02/reg/t0p00.wav;reg: synthesized utterance at t=0.00 (100% A / 0% B);required
+interpolation;example_02;assets/audio/interpolation/example_02/reg/t0p20.wav;reg: synthesized utterance at t=0.20 (80% A / 20% B);required
+interpolation;example_02;assets/audio/interpolation/example_02/reg/t0p50.wav;reg: synthesized utterance at t=0.50 (50% A / 50% B);required
+interpolation;example_02;assets/audio/interpolation/example_02/reg/t0p80.wav;reg: synthesized utterance at t=0.80 (20% A / 80% B);required
+interpolation;example_02;assets/audio/interpolation/example_02/reg/t1p00.wav;reg: synthesized utterance at t=1.00 (0% A / 100% B);required
+one_shot;example_01;assets/audio/one_shot/example_01/source.wav;Same source utterance used at all interpolation steps;required
+one_shot;example_01;assets/audio/one_shot/example_01/speaker_a.wav;Reference of speaker A (t=0) — actual ~1s enrollment utterance;required
+one_shot;example_01;assets/audio/one_shot/example_01/speaker_b.wav;Reference of speaker B (t=1) — actual ~1s enrollment utterance;required
+one_shot;example_01;assets/audio/one_shot/example_01/noreg/t0p00.wav;noreg: synthesized utterance at t=0.00 (100% A / 0% B);required
+one_shot;example_01;assets/audio/one_shot/example_01/noreg/t0p20.wav;noreg: synthesized utterance at t=0.20 (80% A / 20% B);required
+one_shot;example_01;assets/audio/one_shot/example_01/noreg/t0p50.wav;noreg: synthesized utterance at t=0.50 (50% A / 50% B);required
+one_shot;example_01;assets/audio/one_shot/example_01/noreg/t0p80.wav;noreg: synthesized utterance at t=0.80 (20% A / 80% B);required
+one_shot;example_01;assets/audio/one_shot/example_01/noreg/t1p00.wav;noreg: synthesized utterance at t=1.00 (0% A / 100% B);required
+one_shot;example_01;assets/audio/one_shot/example_01/reg/t0p00.wav;reg: synthesized utterance at t=0.00 (100% A / 0% B);required
+one_shot;example_01;assets/audio/one_shot/example_01/reg/t0p20.wav;reg: synthesized utterance at t=0.20 (80% A / 20% B);required
+one_shot;example_01;assets/audio/one_shot/example_01/reg/t0p50.wav;reg: synthesized utterance at t=0.50 (50% A / 50% B);required
+one_shot;example_01;assets/audio/one_shot/example_01/reg/t0p80.wav;reg: synthesized utterance at t=0.80 (20% A / 80% B);required
+one_shot;example_01;assets/audio/one_shot/example_01/reg/t1p00.wav;reg: synthesized utterance at t=1.00 (0% A / 100% B);required
+one_shot;example_02;assets/audio/one_shot/example_02/source.wav;Same source utterance used at all interpolation steps;required
+one_shot;example_02;assets/audio/one_shot/example_02/speaker_a.wav;Reference of speaker A (t=0) — actual ~1s enrollment utterance;required
+one_shot;example_02;assets/audio/one_shot/example_02/speaker_b.wav;Reference of speaker B (t=1) — actual ~1s enrollment utterance;required
+one_shot;example_02;assets/audio/one_shot/example_02/noreg/t0p00.wav;noreg: synthesized utterance at t=0.00 (100% A / 0% B);required
+one_shot;example_02;assets/audio/one_shot/example_02/noreg/t0p20.wav;noreg: synthesized utterance at t=0.20 (80% A / 20% B);required
+one_shot;example_02;assets/audio/one_shot/example_02/noreg/t0p50.wav;noreg: synthesized utterance at t=0.50 (50% A / 50% B);required
+one_shot;example_02;assets/audio/one_shot/example_02/noreg/t0p80.wav;noreg: synthesized utterance at t=0.80 (20% A / 80% B);required
+one_shot;example_02;assets/audio/one_shot/example_02/noreg/t1p00.wav;noreg: synthesized utterance at t=1.00 (0% A / 100% B);required
+one_shot;example_02;assets/audio/one_shot/example_02/reg/t0p00.wav;reg: synthesized utterance at t=0.00 (100% A / 0% B);required
+one_shot;example_02;assets/audio/one_shot/example_02/reg/t0p20.wav;reg: synthesized utterance at t=0.20 (80% A / 20% B);required
+one_shot;example_02;assets/audio/one_shot/example_02/reg/t0p50.wav;reg: synthesized utterance at t=0.50 (50% A / 50% B);required
+one_shot;example_02;assets/audio/one_shot/example_02/reg/t0p80.wav;reg: synthesized utterance at t=0.80 (20% A / 80% B);required
+one_shot;example_02;assets/audio/one_shot/example_02/reg/t1p00.wav;reg: synthesized utterance at t=1.00 (0% A / 100% B);required
